@@ -1,0 +1,99 @@
+{
+  "name": "darklauncher",
+  "version": "1.4.0",
+  "description": "DarkLauncher — Minecraft launcher for DarkMine.uz",
+  "main": "electron/main.js",
+  "author": {
+    "name": "DarkMine Team",
+    "email": "support@darkmine.uz"
+  },
+  "homepage": "https://darkmine.uz",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder -wml",
+    "dist:win": "electron-builder --win",
+    "dist:mac": "electron-builder --mac",
+    "dist:linux": "electron-builder --linux",
+    "dist:all": "electron-builder -wml",
+    "release": "electron-builder -wml --publish always"
+  },
+  "dependencies": {
+    "electron-store": "^8.2.0",
+    "electron-updater": "^6.8.3",
+    "minecraft-launcher-core": "^3.18.2",
+    "node-fetch": "^2.7.0",
+    "prismarine-nbt": "^2.5.0"
+  },
+  "devDependencies": {
+    "electron": "^30.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "uz.darkmine.darklauncher",
+    "productName": "DarkLauncher",
+    "files": [
+      "electron/**/*",
+      "renderer/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "python-coder223",
+        "repo": "darklauncher",
+        "releaseType": "release"
+      }
+    ],
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] }],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "DarkLauncher",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico"
+    },
+    "mac": {
+      "target": [
+        { "target": "dmg", "arch": ["x64", "arm64"] },
+        { "target": "zip", "arch": ["x64", "arm64"] }
+      ],
+      "icon": "build/icon.icns",
+      "category": "public.app-category.games",
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false,
+      "identity": null
+    },
+    "dmg": {
+      "title": "DarkLauncher ${version}",
+      "icon": "build/icon.icns"
+    },
+    "linux": {
+      "target": [
+        { "target": "AppImage", "arch": ["x64"] },
+        { "target": "deb", "arch": ["x64"] },
+        { "target": "tar.gz", "arch": ["x64"] }
+      ],
+      "icon": "build/icon.png",
+      "category": "Game",
+      "maintainer": "DarkMine Team <support@darkmine.uz>",
+      "synopsis": "Minecraft launcher for DarkMine.uz",
+      "description": "DarkLauncher — Minecraft launcher for DarkMine.uz",
+      "desktop": {
+        "Name": "DarkLauncher",
+        "Comment": "Minecraft launcher for DarkMine.uz",
+        "Categories": "Game;"
+      }
+    }
+  }
+}

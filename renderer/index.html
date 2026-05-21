@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <title>DarkLauncher — DarkMine.uz</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <meta charset="utf-8" />
+  <title>DarkLauncher — DarkMine.uz</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ============== CUSTOM TITLE BAR ============== -->
+  <div class="titlebar">
+    <div class="brand">
+      <div class="logo"><span class="dl-d">D</span><span class="dl-l">L</span></div>
+      <span class="brand-text">Dark<span class="cyan">Launcher</span></span>
+      <span class="version-chip">v1.4.0</span>
+    </div>
+    <div class="status-pill" id="connection-status">
+      <span class="dot online"></span>
+      <span>DarkMine onlayn</span>
+    </div>
+    <div class="window-controls">
+      <button id="min" title="Kichraytirish">—</button>
+      <button id="max" title="Kattalashtirish">▢</button>
+      <button id="close" title="Yopish">×</button>
+    </div>
+  </div>
+
+  <main>
+    <!-- ============== LEFT SIDEBAR ============== -->
+    <aside class="sidebar">
+      <div class="user-mini">
+        <img id="skin-head" src="https://mc-heads.net/avatar/DarkPlayer/64" alt="skin" />
+        <div>
+          <div class="username" id="sidebar-username">DarkPlayer</div>
+          <div class="user-status">
+            <span class="dot online"></span>
+            <span>Offline rejim</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <div class="nav-section">Asosiy</div>
+        <div class="nav-item active" data-tab="play">
+          <span class="nav-icon">▶</span> <span>O'ynash</span>
+        </div>
+        <div class="nav-item" data-tab="mods">
+          <span class="nav-icon">⚙</span> <span>Modlar</span>
+          <span class="badge">5</span>
+        </div>
+        <div class="nav-item" data-tab="servers">
+          <span class="nav-icon">⚡</span> <span>Serverlar</span>
+        </div>
+
+        <div class="nav-section">Akkaunt</div>
+        <div class="nav-item" data-tab="profile">
+          <span class="nav-icon">◉</span> <span>Profil</span>
+        </div>
+        <div class="nav-item" data-tab="skins">
+          <span class="nav-icon">▦</span> <span>Skinlar</span>
+        </div>
+
+        <div class="nav-section">Boshqa</div>
+        <div class="nav-item" data-tab="news">
+          <span class="nav-icon">✦</span> <span>Yangiliklar</span>
+        </div>
+        <div class="nav-item" data-tab="settings">
+          <span class="nav-icon">◇</span> <span>Sozlamalar</span>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="ram-mini">
+          <div class="ram-label">
+            <span>Xotira</span>
+            <span id="ram-mini-val">4 GB</span>
+          </div>
+          <div class="ram-bar"><div class="ram-fill" id="ram-mini-bar" style="width:50%"></div></div>
+        </div>
+        <a class="discord-btn" id="discord-link">
+          <span class="dc-icon">D</span>
+          Discord'ga qo'shilish
+        </a>
+      </div>
+    </aside>
+
+    <!-- ============== MAIN CONTENT ============== -->
+    <section class="content">
+
+      <!-- ====== TAB: PLAY ====== -->
+      <div class="tab-panel active" data-panel="play">
+        <div class="page-header">
+          <div>
+            <div class="breadcrumb">DarkLauncher / O'ynash</div>
+            <h1>Xush kelibsiz, <span id="hero-username">DarkPlayer</span>.</h1>
+            <p class="muted">DarkMine sizni kutmoqda. Bitta tugma — va siz serverga ulanasiz.</p>
+          </div>
+          <div class="time-clock" id="clock">--:--</div>
+        </div>
+
+        <!-- Big DarkMine server card -->
+        <div class="featured-server" id="featured-card">
+          <div class="server-banner"></div>
+          <div class="server-content">
+            <div class="server-left">
+              <div class="badges">
+                <span class="tag online">● ONLINE</span>
+                <span class="tag pinned">⚓ MUHRLANGAN</span>
+                <span class="tag rank">#1 OFITSIAL</span>
+              </div>
+              <h2>Dark<span class="cyan">Mine</span></h2>
+              <div class="motd">O'zbekistondagi #1 Minecraft serveri</div>
+              <div class="server-stats">
+                <div class="stat-item">
+                  <div class="stat-val" id="featured-players">247<span class="stat-of">/500</span></div>
+                  <div class="stat-lbl">O'yinchilar</div>
+                </div>
+                <div class="stat-item">
+                  <div class="stat-val">23<span class="stat-of">ms</span></div>
+                  <div class="stat-lbl">Ping</div>
+                </div>
+                <div class="stat-item">
+                  <div class="stat-val">1.20.4</div>
+                  <div class="stat-lbl">Versiya</div>
+                </div>
+                <div class="stat-item">
+                  <div class="stat-val">99.9<span class="stat-of">%</span></div>
+                  <div class="stat-lbl">Uptime</div>
+                </div>
+              </div>
+              <div class="server-modes">
+                <span class="mode-chip">⚔ BedWars</span>
+                <span class="mode-chip">☁ SkyWars</span>
+                <span class="mode-chip">⚒ Survival</span>
+                <span class="mode-chip">🌑 UHC</span>
+                <span class="mode-chip">⚡ PvP</span>
+              </div>
+            </div>
+            <div class="server-right">
+              <button class="btn-play-huge" id="play">
+                <div class="btn-icon">▶</div>
+                <div>
+                  <div class="btn-title">O'ynash</div>
+                  <div class="btn-sub">DarkMine.uz</div>
+                </div>
+              </button>
+              <div class="quick-info">
+                <div class="qi-row">
+                  <span>Versiya</span>
+                  <select id="version" class="mini-select">
+
+                    <option>26.2</option>
+                    <option>26.1.2</option>
+                    <option>26.1.1</option>
+                    <option>26.1</option>
+                    <option>26.0</option>
+
+                    <option>1.21.11</option>
+                    <option>1.21.10</option>
+                    <option>1.21.9</option>
+                    <option>1.21.8</option>
+                    <option>1.21.7</option>
+                    <option>1.21.6</option>
+                    <option>1.21.5</option>
+                    <option>1.21.4</option>
+                    <option>1.21.3</option>
+                    <option>1.21.2</option>
+                    <option>1.21.1</option>
+                    <option>1.21</option>
+
+                    <option>1.20.6</option>
+                    <option>1.20.5</option>
+                    <option>1.20.4</option>
+                    <option>1.20.3</option>
+                    <option>1.20.2</option>
+                    <option>1.20.1</option>
+                    <option>1.20</option>
+
+                    <option>1.19.4</option>
+                    <option>1.19.3</option>
+                    <option>1.19.2</option>
+                    <option>1.19.1</option>
+                    <option>1.19</option>
+
+                    <option>1.18.2</option>
+                    <option>1.18.1</option>
+                    <option>1.18</option>
+
+                    <option>1.17.1</option>
+                    <option>1.17</option>
+
+                    <option>1.16.5</option>
+                    <option>1.16.4</option>
+                    <option>1.16.3</option>
+                    <option>1.16.2</option>
+                    <option>1.16.1</option>
+                    <option>1.16</option>
+
+                    <option>1.15.2</option>
+                    <option>1.15.1</option>
+                    <option>1.15</option>
+
+                    <option>1.14.4</option>
+                    <option>1.14.3</option>
+                    <option>1.14.2</option>
+                    <option>1.14.1</option>
+                    <option>1.14</option>
+
+                    <option>1.13.2</option>
+                    <option>1.13.1</option>
+                    <option>1.13</option>
+
+                    <option>1.12.2</option>
+                    <option>1.12.1</option>
+                    <option>1.12</option>
+
+                    <option>1.11.2</option>
+                    <option>1.11</option>
+
+                    <option>1.10.2</option>
+                    <option>1.10</option>
+
+                    <option>1.9.4</option>
+                    <option>1.9.2</option>
+                    <option>1.9</option>
+
+                    <option>1.8.9</option>
+
+                </select>
+                </div>
+                <div class="qi-row">
+                  <span>Username</span>
+                  <input id="user-input" placeholder="DarkPlayer" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick mod overview -->
+        <div class="section-title">
+          <span>O'yin ichi modlari</span>
+          <a class="link-cyan" data-go-tab="mods">Hammasini boshqarish →</a>
+        </div>
+        <div class="mod-grid">
+          <div class="mod-mini" data-mod="hitbox">
+            <div class="mod-icon" style="--c:#FF4FD8">▢</div>
+            <div class="mod-name">Hitbox</div>
+            <div class="mod-status off">O'CHIQ</div>
+          </div>
+          <div class="mod-mini active" data-mod="keystrokes">
+            <div class="mod-icon" style="--c:#27F5FF">⌨</div>
+            <div class="mod-name">Keystrokes</div>
+            <div class="mod-status on">YOQILGAN</div>
+          </div>
+          <div class="mod-mini active" data-mod="cps">
+            <div class="mod-icon" style="--c:#7CFF6B">⊕</div>
+            <div class="mod-name">CPS</div>
+            <div class="mod-status on">YOQILGAN</div>
+          </div>
+          <div class="mod-mini active" data-mod="fullbright">
+            <div class="mod-icon" style="--c:#FFD166">☀</div>
+            <div class="mod-name">Fullbright</div>
+            <div class="mod-status on">YOQILGAN</div>
+          </div>
+          <div class="mod-mini active" data-mod="coords">
+            <div class="mod-icon" style="--c:#27F5FF">⊞</div>
+            <div class="mod-name">Coordinates</div>
+            <div class="mod-status on">YOQILGAN</div>
+          </div>
+        </div>
+
+        <pre id="log" class="log" aria-label="Launch log"></pre>
+      </div>
+
+      <!-- ====== TAB: MODS ====== -->
+      <div class="tab-panel" data-panel="mods">
+        <div class="page-header">
+          <div>
+            <div class="breadcrumb">DarkLauncher / Modlar</div>
+            <h1>O'yin ichi modlari</h1>
+            <p class="muted">O'yin ichida <kbd>Right Shift</kbd> bilan menyuni ochib, har bir modni alohida boshqarasiz.</p>
+          </div>
+        </div>
+
+        <div class="mods-full">
+          <div class="mod-card">
+            <div class="mod-card-head"><div class="mod-icon big" style="--c:#FF4FD8">▢</div><h3>Hitbox</h3></div>
+            <p>Raqib va mob'larning urush maydonini chiziq bilan ko'rsatadi. PvP-da har bir vuruq aniq tegadi.</p>
+            <div class="mod-meta">
+              <span class="kbd">F3 + B</span>
+              <label class="switch"><input type="checkbox" data-toggle="hitbox"><span></span></label>
+            </div>
+          </div>
+
+          <div class="mod-card">
+            <div class="mod-card-head"><div class="mod-icon big" style="--c:#27F5FF">⌨</div><h3>Keystrokes</h3></div>
+            <p>Bosgan klavishlaringizni ekranda ko'rsatadi — WASD, chap va o'ng sichqoncha tugmalari.</p>
+            <div class="mod-meta">
+              <span class="kbd">WASD · LMB · RMB</span>
+              <label class="switch"><input type="checkbox" checked data-toggle="keystrokes"><span></span></label>
+            </div>
+          </div>
+
+          <div class="mod-card">
+            <div class="mod-card-head"><div class="mod-icon big" style="--c:#7CFF6B">⊕</div><h3>CPS Counter</h3></div>
+            <p>Sekundiga necha marta tugma bosishingizni hisoblaydi. Chap va o'ng tugmalar alohida.</p>
+            <div class="mod-meta">
+              <span class="kbd">L: 14 · R: 6</span>
+              <label class="switch"><input type="checkbox" checked data-toggle="cps"><span></span></label>
+            </div>
+          </div>
+
+          <div class="mod-card">
+            <div class="mod-card-head"><div class="mod-icon big" style="--c:#FFD166">☀</div><h3>Fullbright</h3></div>
+            <p>Gamma yorqinligini oshiradi — g'orlarda mash'al ishlatmasdan ko'rasiz. Shader bilan ham mos.</p>
+            <div class="mod-meta">
+              <span class="kbd">γ = 100</span>
+              <label class="switch"><input type="checkbox" checked data-toggle="fullbright"><span></span></label>
+            </div>
+          </div>
+
+          <div class="mod-card">
+            <div class="mod-card-head"><div class="mod-icon big" style="--c:#27F5FF">⊞</div><h3>Coordinates HUD</h3></div>
+            <p>X / Y / Z koordinatalari + qaragan tomon (Shimol/Janub/G'arb/Sharq) ekran burchagida turadi.</p>
+            <div class="mod-meta">
+              <span class="kbd">XYZ + Yo'nalish</span>
+              <label class="switch"><input type="checkbox" checked data-toggle="coords"><span></span></label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ====== TAB: SERVERS ====== -->
+      <div class="tab-panel" data-panel="servers">
+        <div class="page-header">
+          <div>
+            <div class="breadcrumb">DarkLauncher / Serverlar</div>
+            <h1>Server ro'yxati</h1>
+            <p class="muted">DarkMine doim 1-o'rinda — siz uni ko'chira yoki o'chira olmaysiz.</p>
+          </div>
+        </div>
+
+        <div class="server-row pinned">
+          <div class="srv-icon">D</div>
+          <div class="srv-info">
+            <div class="srv-name">DarkMine <span class="pin-lock">⚓ MUHRLANGAN</span></div>
+            <div class="srv-ip">darkmine.uz</div>
+          </div>
+          <div class="srv-stats">
+            <span class="dot online"></span>
+            <span>247/500</span>
+          </div>
+          <button class="btn-cyan small">Ulanish</button>
+        </div>
+
+        <div class="server-row empty">
+          <div class="srv-empty">+ Yangi server qo'shish</div>
+        </div>
+      </div>
+
+      <!-- ====== TAB: PROFILE ====== -->
+      <div class="tab-panel" data-panel="profile">
+        <div class="page-header">
+          <div>
+            <div class="breadcrumb">DarkLauncher / Profil</div>
+            <h1>Mening profilim</h1>
+            <p class="muted">Akkaunt ma'lumotlari va o'yin statistikangiz.</p>
+          </div>
+        </div>
+
+        <div class="profile-grid">
+          <div class="skin-preview">
+            <img id="skin-full" src="https://mc-heads.net/body/DarkPlayer/256" alt="skin" />
+            <div class="skin-name" id="profile-name">DarkPlayer</div>
+            <div class="skin-uuid">UUID: oflayn</div>
+            <button class="btn-ghost">Skinni o'zgartirish</button>
+          </div>
+          <div class="profile-stats">
+            <div class="ps-card">
+              <div class="ps-val">42</div>
+              <div class="ps-lbl">Level</div>
+            </div>
+            <div class="ps-card">
+              <div class="ps-val">1,247</div>
+              <div class="ps-lbl">G'alabalar</div>
+            </div>
+            <div class="ps-card">
+              <div class="ps-val">3.4</div>
+              <div class="ps-lbl">K/D nisbati</div>
+            </div>
+            <div class="ps-card">
+              <div class="ps-val">142<span class="ps-unit">soat</span></div>
+              <div class="ps-lbl">O'ynagan vaqt</div>
+            </div>
+            <div class="ps-card wide">
+              <div class="ps-lbl">Eng yaxshi seriya</div>
+              <div class="ps-val small">17 ketma-ket g'alaba · BedWars</div>
+              <div class="streak-bar"><span style="width:80%"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ====== TAB: SKINS ====== -->
+      <div class="tab-panel" data-panel="skins">
+        <div class="page-header">
+          <div>
+            <div class="breadcrumb">DarkLauncher / Skinlar</div>
+            <h1>Skin kutubxonasi</h1>
+            <p class="muted">O'zingizning skiningizni yuklang yoki tayyorlardan tanlang.</p>
+          </div>
+        </div>
+        <div class="skin-gallery">
+          <div class="skin-tile add">+<br/>Skin yuklash</div>
+          <div class="skin-tile"><img src="https://mc-heads.net/body/Notch/128" /><div class="st-name">Notch</div></div>
+          <div class="skin-tile"><img src="https://mc-heads.net/body/Steve/128" /><div class="st-name">Steve</div></div>
+          <div class="skin-tile"><img src="https://mc-heads.net/body/Alex/128" /><div class="st-name">Alex</div></div>
+          <div class="skin-tile"><img src="https://mc-heads.net/body/Herobrine/128" /><div class="st-name">Herobrine</div></div>
+        </div>
+      </div>
+
+      <!-- ====== TAB: NEWS ====== -->
+      <div class="tab-panel" data-panel="news">
+        <div class="page-header">
+          <div>
+            <div class="breadcrumb">DarkLauncher / Yangiliklar</div>
+            <h1>So'nggi yangiliklar</h1>
+            <p class="muted">DarkMine jamoasidan e'lonlar va yangilanishlar.</p>
+          </div>
+        </div>
+        <div class="news-list">
+          <div class="news-item">
+            <div class="news-date">4-fevral, 2026</div>
+            <div class="news-title">DarkLauncher v1.4.0 chiqdi</div>
+            <div class="news-body">DarkMine serveri endi har doim multiplayer ro'yxati tepasida. Right Shift menyu yangilandi.</div>
+          </div>
+          <div class="news-item">
+            <div class="news-date">18-yanvar, 2026</div>
+            <div class="news-title">Yangi modlar qo'shildi</div>
+            <div class="news-body">Hitbox, Keystrokes, CPS, Fullbright va Coordinates modlari ichki tarzda mavjud.</div>
+          </div>
+          <div class="news-item">
+            <div class="news-date">22-dekabr, 2025</div>
+            <div class="news-title">Lunar uslubidagi menyu</div>
+            <div class="news-body">Asosiy o'yin menyusi Lunar Client uslubiga keltirildi. 1.8.9 da +18% FPS.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ====== TAB: SETTINGS ====== -->
+      <div class="tab-panel" data-panel="settings">
+        <div class="page-header">
+          <div>
+            <div class="breadcrumb">DarkLauncher / Sozlamalar</div>
+            <h1>Sozlamalar</h1>
+            <p class="muted">Launcher va o'yin sozlamalarini moslashtiring.</p>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <div class="settings-title">O'yin</div>
+          <div class="setting-row">
+            <div>
+              <div class="setting-name">RAM (xotira)</div>
+              <div class="setting-desc">Minecraft uchun ajratiladigan xotira</div>
+            </div>
+            <div class="setting-control">
+              <input type="range" id="ram" min="2048" max="16384" step="1024" value="4096" />
+              <span id="ram-display">4 GB</span>
+            </div>
+          </div>
+          <div class="setting-row">
+            <div>
+              <div class="setting-name">Java yo'li</div>
+              <div class="setting-desc">Avtomatik aniqlanadi — kerak bo'lsa qo'lda kiriting</div>
+            </div>
+            <div class="setting-control">
+              <input type="text" placeholder="Avtomatik" class="text-input" />
+            </div>
+          </div>
+          <div class="setting-row">
+            <div>
+              <div class="setting-name">Fabric loader-ni ishlatish</div>
+              <div class="setting-desc">Modlar ishlashi uchun yoqilgan bo'lishi shart</div>
+            </div>
+            <div class="setting-control">
+              <label class="switch"><input type="checkbox" checked><span></span></label>
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <div class="settings-title">Launcher</div>
+          <div class="setting-row">
+            <div>
+              <div class="setting-name">O'yin ochilgach launcherni yashirish</div>
+              <div class="setting-desc">Minecraft ishga tushgach launcher avtomatik yopiladi</div>
+            </div>
+            <div class="setting-control">
+              <label class="switch"><input type="checkbox"><span></span></label>
+            </div>
+          </div>
+          <div class="setting-row">
+            <div>
+              <div class="setting-name">Til</div>
+              <div class="setting-desc">Interfeys tili</div>
+            </div>
+            <div class="setting-control">
+              <select class="text-input">
+                <option>O'zbek</option>
+                <option>English</option>
+                <option>Русский</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-footer">
+          <button class="btn-ghost">Standart sozlamalarga qaytarish</button>
+          <button class="btn-cyan small">Saqlash</button>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
